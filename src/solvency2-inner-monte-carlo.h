@@ -21,7 +21,7 @@
  */
 
 /*
- *	solvency2_monte_carlo.h
+ *	solvency2-inner-monte-carlo.h
  *
  *	Monte Carlo inner loop of the nested stochastic simulation: GMAB
  *	liability valuation as the mean over explicit risk-neutral paths.
@@ -31,7 +31,7 @@
 #define SOLVENCY2_MONTE_CARLO_H
 
 #include <stddef.h>
-#include "solvency2_liability.h"
+#include "solvency2-liability.h"
 
 /*
  *	Value a GMAB liability in Monte Carlo mode.

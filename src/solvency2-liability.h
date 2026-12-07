@@ -21,7 +21,7 @@
  */
 
 /*
- *	solvency2_liability.h
+ *	solvency2-liability.h
  *
  *	Liability valuation for variable annuities with guarantees.
  *
@@ -29,7 +29,7 @@
  *	stochastic simulation that the UxHw and Monte Carlo modes share:
  *	the contract set-up and the risk-neutral path simulation for
  *	Guaranteed Minimum Accumulation Benefits (GMAB). The mode-specific
- *	valuations are in solvency2_uxhw.h and solvency2_monte_carlo.h.
+ *	valuations are in solvency2-inner-uxhw.h and solvency2-inner-monte-carlo.h.
  *
  *	A GMAB guarantees that the policyholder receives at least their
  *	initial premium at maturity, regardless of fund performance.
@@ -69,8 +69,8 @@
 #ifndef SOLVENCY2_LIABILITY_H
 #define SOLVENCY2_LIABILITY_H
 
-#include "solvency2_config.h"
-#include "solvency2_market.h"
+#include "solvency2-config.h"
+#include "solvency2-market.h"
 
 /*
  *	Initialise a GMAB contract with default parameters.

@@ -21,7 +21,7 @@
  */
 
 /*
- *	solvency2_market.h
+ *	solvency2-market.h
  *
  *	Market model for equity and interest rate dynamics.
  *
@@ -60,8 +60,8 @@
 #ifndef SOLVENCY2_MARKET_H
 #define SOLVENCY2_MARKET_H
 
-#include "solvency2_config.h"
-#include "solvency2_random.h"
+#include "solvency2-config.h"
+#include "solvency2-random.h"
 
 /*
  *	Measure type enumeration.

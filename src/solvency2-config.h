@@ -21,7 +21,7 @@
  */
 
 /*
- *	solvency2_config.h
+ *	solvency2-config.h
  *
  *	Configuration constants and type definitions for Solvency II
  *	nested stochastic simulation of variable annuity portfolios.

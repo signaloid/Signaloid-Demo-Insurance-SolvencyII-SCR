@@ -29,7 +29,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "utilities.h"
-#include "solvency2_config.h"
+#include "solvency2-config.h"
 
 void
 printUsage(void)

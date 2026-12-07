@@ -21,7 +21,7 @@
  */
 
 /*
- *	solvency2_uxhw.h
+ *	solvency2-inner-uxhw.h
  *
  *	UxHw inner loop of the nested stochastic simulation: GMAB
  *	liability valuation with one distributional risk-neutral path.
@@ -30,7 +30,7 @@
 #ifndef SOLVENCY2_UXHW_H
 #define SOLVENCY2_UXHW_H
 
-#include "solvency2_liability.h"
+#include "solvency2-liability.h"
 
 /*
  *	Value a GMAB liability in UxHw mode.
