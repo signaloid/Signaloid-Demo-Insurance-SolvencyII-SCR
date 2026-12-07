@@ -1,0 +1,40 @@
+# Build artifacts
+*.o
+*.out
+*.so
+*.a
+*.dylib
+*.dll
+
+# Executables
+solvency2_scr
+main
+
+# Build directories
+build/
+.cache/
+
+# Signaloid outputs
+ucc.output
+uld.output
+opt.err
+*.db
+
+# Data files
+data.out
+*.csv
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Temporary files
+*.tmp
+*.bak
+
+# Native Monte Carlo build
+demo-native-mc

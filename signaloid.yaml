@@ -1,0 +1,36 @@
+MinimumCore:
+      Class: C0Pro
+      Microarchitecture: Rome
+      DependencyTracking: None
+      MemorySize: 256000
+      Precision: 64
+
+TraceVariables:
+    - File: "main.c"
+      LineNumber: 65
+      Expression: "outputVariables[0:4]"
+
+BenchmarkingVariables:
+    - VariableName: outputVariables[0]
+      VariableDescription: Solvency Capital Requirement
+      OutputObject: Scalar
+      CommandLineArguments: -S 0
+    - VariableName: outputVariables[1]
+      VariableDescription: Expected Shortfall
+      OutputObject: Scalar
+      CommandLineArguments: -S 1
+    - VariableName: outputVariables[2]
+      VariableDescription: Initial Liability Per Policy
+      OutputObject: Scalar
+      CommandLineArguments: -S 2
+    - VariableName: outputVariables[3]
+      VariableDescription: Mean Liability T1 Per Policy
+      OutputObject: Scalar
+      CommandLineArguments: -S 3
+    - VariableName: outputVariables[4]
+      VariableDescription: Loss Distribution
+      OutputObject: Distribution
+      CommandLineArguments: -S 4
+
+BenchmarkingAllOutputs:
+    - CommandLineArguments: -S 5

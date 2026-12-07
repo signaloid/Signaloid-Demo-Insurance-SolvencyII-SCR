@@ -1,0 +1,73 @@
+/*
+ *	Copyright (c) 2026, Signaloid.
+ *
+ *	Permission is hereby granted, free of charge, to any person obtaining a copy
+ *	of this software and associated documentation files (the "Software"), to deal
+ *	in the Software without restriction, including without limitation the rights
+ *	to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ *	copies of the Software, and to permit persons to whom the Software is
+ *	furnished to do so, subject to the following conditions:
+ *
+ *	The above copyright notice and this permission notice shall be included in all
+ *	copies or substantial portions of the Software.
+ *
+ *	THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ *	IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ *	FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ *	AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ *	LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ *	OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ *	SOFTWARE.
+ */
+
+/*
+ *	utilities.h
+ *
+ *	Command-line argument parsing for the Solvency II nested stochastic
+ *	simulation.
+ */
+
+#pragma once
+
+#include "common.h"
+#include "kernel.h"
+
+typedef struct CommandLineArguments
+{
+	CommonCommandLineArguments  common;
+	KernelParameters            kernelParameters;
+} CommandLineArguments;
+
+/**
+ *	@brief	Print out command-line usage.
+ */
+void
+printUsage(void);
+
+/**
+ *	@brief	Get command-line arguments.
+ *
+ *		In Monte Carlo mode, `-M` sets the number of inner risk-neutral
+ *		paths per outer scenario. It is moved to
+ *		`kernelParameters.numberOfInnerPaths`, and
+ *		`common.numberOfMonteCarloIterations` is set to the number of outer
+ *		scenarios, which is the number of Monte Carlo samples of the loss
+ *		distribution.
+ *
+ *	@param	argc		: argument count from `main()`.
+ *	@param	argv		: argument vector from `main()`.
+ *	@param	arguments	: Pointer to struct to store arguments.
+ *	@return			: `kCommonConstantReturnTypeSuccess` if successful,
+ *				  else `kCommonConstantReturnTypeError`.
+ */
+CommonConstantReturnType
+getCommandLineArguments(int argc, char *  argv[], CommandLineArguments *  arguments);
+
+/**
+ *	@brief	Set the default values for the command-line arguments.
+ *
+ *	@param	arguments	: command-line arguments pointer.
+ *	@return			: `kCommonConstantReturnTypeSuccess`.
+ */
+CommonConstantReturnType
+setDefaultCommandLineArguments(CommandLineArguments * arguments);
