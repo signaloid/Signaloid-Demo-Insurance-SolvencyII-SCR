@@ -21,18 +21,18 @@
  */
 
 /*
- *	solvency2_liability.c
+ *	solvency2-liability.c
  *
  *	GMAB contract set-up and the risk-neutral path simulation that the
  *	UxHw and Monte Carlo inner loops share. The inner loops themselves
- *	are in solvency2_uxhw.c and solvency2_monte_carlo.c.
+ *	are in solvency2-inner-uxhw.c and solvency2-inner-monte-carlo.c.
  *
  *	References:
  *	[5] Hardy, M.R., "Investment Guarantees: Modeling and Risk Management
  *	    for Equity-Linked Life Insurance," Wiley, 2003.
  */
 
-#include "solvency2_liability.h"
+#include "solvency2-liability.h"
 #include <math.h>
 #include <uxhw.h>
 

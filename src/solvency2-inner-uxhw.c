@@ -21,39 +21,41 @@
  */
 
 /*
- *	solvency2_monte_carlo.c
+ *	solvency2-inner-uxhw.c
  *
- *	Monte Carlo inner loop of the nested stochastic simulation.
+ *	UxHw inner loop of the nested stochastic simulation.
  *
  *	References:
- *	[4] Glasserman, P., "Monte Carlo Methods in Financial Engineering,"
- *	    Springer, New York, 2003.
+ *	[5] Hardy, M.R., "Investment Guarantees: Modeling and Risk Management
+ *	    for Equity-Linked Life Insurance," Wiley, 2003.
  */
 
-#include <math.h>
-#include "solvency2_monte_carlo.h"
+#include <float.h>
+#include <uxhw.h>
+#include "solvency2-inner-uxhw.h"
 
 /*
- *	Value GMAB liability (INNER LOOP), Monte Carlo mode.
+ *	Value GMAB liability (INNER LOOP), UxHw mode.
  *
- *	Runs `numInnerPaths` independent risk-neutral paths and returns
- *	the sample mean of the discounted payoff max(guarantee - fund, 0).
- *
- *	Variance reduction techniques could be applied (but are not implemented):
- *	- Antithetic variates: Glasserman [4], Section 4.2
- *	- Control variates: Glasserman [4], Section 4.1
- *	- Importance sampling: Glasserman [4], Chapter 5
+ *	A single distributional path replaces the inner Monte Carlo
+ *	loop. The payoff max(guarantee - fund, 0) is formed with the
+ *	UxHw support and mixture functions so that the distribution is
+ *	handled correctly through the max() nonlinearity. The expected
+ *	value (first moment) of the discounted payoff is returned as a
+ *	scalar to the outer loop.
  */
 double
-liabilityValueGMABMonteCarlo(
+liabilityValueGMABUxHw(
 	const Contract *    contract,
 	const MarketState * currentState,
-	const ModelParams * params,
-	size_t              numInnerPaths)
+	const ModelParams * params)
 {
 	size_t  stepsToMaturity;
-	size_t  path;
-	double  liabilityValue;
+	double  cumulativeDiscount;
+	double  difference;
+	double  truncated;
+	double  strikeFraction;
+	double  payoff;
 
 	stepsToMaturity = liabilityStepsToMaturity(contract, currentState, params);
 
@@ -62,19 +64,13 @@ liabilityValueGMABMonteCarlo(
 		return liabilityIntrinsicValue(contract, currentState);
 	}
 
-	liabilityValue = 0.0;
+	difference = liabilitySimulateRiskNeutralShortfall(
+		contract, currentState, params,
+		stepsToMaturity, &cumulativeDiscount
+	);
+	truncated       = UxHwDoubleLimitDistributionSupport(difference, 0.0, DBL_MAX);
+	strikeFraction  = UxHwDoubleProbabilityGT(difference, 0.0);
+	payoff          = UxHwDoubleMixture(truncated, 0.0, strikeFraction);
 
-	for (path = 0; path < numInnerPaths; path++)
-	{
-		double  cumulativeDiscount;
-		double  difference;
-
-		difference = liabilitySimulateRiskNeutralShortfall(
-			contract, currentState, params,
-			stepsToMaturity, &cumulativeDiscount
-		);
-		liabilityValue += cumulativeDiscount * fmax(difference, 0.0);
-	}
-
-	return liabilityValue / (double) numInnerPaths;
+	return UxHwDoubleNthMoment(cumulativeDiscount * payoff, 1);
 }

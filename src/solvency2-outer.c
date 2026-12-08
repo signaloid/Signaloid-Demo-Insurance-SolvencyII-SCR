@@ -21,7 +21,7 @@
  */
 
 /*
- *	solvency2_scr.c
+ *	solvency2-outer.c
  *
  *	Implementation of Solvency Capital Requirement calculation.
  *
@@ -42,7 +42,7 @@
  *	     University Press, 2005.
  */
 
-#include "solvency2_scr.h"
+#include "solvency2-outer.h"
 #include <stdlib.h>
 #include <math.h>
 #include <string.h>

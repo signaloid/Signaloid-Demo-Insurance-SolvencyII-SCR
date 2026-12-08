@@ -7,7 +7,6 @@
 *.dll
 
 # Executables
-solvency2_scr
 main
 
 # Build directories

@@ -21,7 +21,7 @@
  */
 
 /*
- *	solvency2_random.c
+ *	solvency2-random.c
  *
  *	Implementation of random number generation routines.
  *
@@ -38,7 +38,7 @@
  *	     Seminumerical Algorithms," 3rd ed., Addison-Wesley, 1997.
  */
 
-#include "solvency2_random.h"
+#include "solvency2-random.h"
 #include <math.h>
 
 /*

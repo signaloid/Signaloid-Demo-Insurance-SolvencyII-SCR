@@ -120,24 +120,24 @@ SCR and Expected Shortfall are a quantile and a tail mean of this distribution.
 
 ```
 .
-├── README.md                 # This file
-├── Makefile                  # Native Monte Carlo build (make local-build)
-├── signaloid.yaml            # Signaloid platform configuration
+├── README.md                           # This file
+├── Makefile                            # Native Monte Carlo build (make local-build)
+├── signaloid.yaml                      # Signaloid platform configuration
 ├── src/
-│   ├── main.c                # Entry point and output handling
-│   ├── kernel.c              # UxHw and Monte Carlo kernels
-│   ├── solvency2_scr.c       # Outer loop, VaR and Expected Shortfall
-│   ├── solvency2_liability.c # GMAB contract and shared risk-neutral path
-│   ├── solvency2_uxhw.c      # UxHw inner loop (one distributional path)
-│   ├── solvency2_monte_carlo.c # Monte Carlo inner loop (explicit paths)
-│   ├── solvency2_market.c    # Equity and Vasicek rate dynamics
-│   ├── solvency2_random.c    # Seeded random number generator
-│   ├── solvency2_config.h    # Model configuration
-│   ├── utilities.c           # Command-line parsing
-│   └── config.mk             # Source list for the Signaloid build
+│   ├── main.c                          # Entry point and output handling
+│   ├── kernel.c                        # UxHw and Monte Carlo kernel entry points
+│   ├── solvency2-outer.c               # Outer loop, VaR and Expected Shortfall
+│   ├── solvency2-inner-uxhw.c          # UxHw inner loop (one distributional path)
+│   ├── solvency2-inner-monte-carlo.c   # Monte Carlo inner loop (explicit paths)
+│   ├── solvency2-liability.c           # GMAB contract and shared risk-neutral path
+│   ├── solvency2-market.c              # Equity and Vasicek rate dynamics
+│   ├── solvency2-random.c              # Seeded random number generator
+│   ├── solvency2-config.h              # Model configuration
+│   ├── utilities.c                     # Command-line parsing
+│   └── config.mk                       # Source list for the Signaloid build
 └── submodules/
-    ├── common/               # Command-line parsing and output routines
-    └── compat/               # UxHw compatibility layer for native builds
+    ├── common/                         # Command-line parsing and output routines
+    └── compat/                         # UxHw compatibility layer for native builds
 ```
 
 ## Implementation details
@@ -184,7 +184,7 @@ In Monte Carlo mode the payoff is `fmax(difference, 0.0)` for each path.
 
 ## Key parameters
 
-Edit `src/solvency2_config.h`:
+Edit `src/solvency2-config.h`:
 
 ```c
 kConfigOuterScenarios        = 256   // Real-world scenarios (one-year horizon)

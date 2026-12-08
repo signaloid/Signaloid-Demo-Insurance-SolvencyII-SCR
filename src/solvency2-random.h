@@ -21,7 +21,7 @@
  */
 
 /*
- *	solvency2_random.h
+ *	solvency2-random.h
  *
  *	Random number generation for Monte Carlo simulation.
  *
@@ -46,7 +46,7 @@
 #ifndef SOLVENCY2_RANDOM_H
 #define SOLVENCY2_RANDOM_H
 
-#include "solvency2_config.h"
+#include "solvency2-config.h"
 
 /*
  *	Initialise the random number generator state.

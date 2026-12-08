@@ -24,13 +24,13 @@
 #include <math.h>
 #include <uxhw.h>
 #include "kernel.h"
-#include "solvency2_config.h"
-#include "solvency2_random.h"
-#include "solvency2_market.h"
-#include "solvency2_liability.h"
-#include "solvency2_scr.h"
-#include "solvency2_uxhw.h"
-#include "solvency2_monte_carlo.h"
+#include "solvency2-config.h"
+#include "solvency2-random.h"
+#include "solvency2-market.h"
+#include "solvency2-liability.h"
+#include "solvency2-outer.h"
+#include "solvency2-inner-uxhw.h"
+#include "solvency2-inner-monte-carlo.h"
 #include "common.h"
 
 /*

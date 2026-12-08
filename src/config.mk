@@ -2,10 +2,10 @@ SOURCES =\
 	main.c\
 	utilities.c\
 	kernel.c\
-	solvency2_random.c\
-	solvency2_market.c\
-	solvency2_liability.c\
-	solvency2_uxhw.c\
-	solvency2_monte_carlo.c\
-	common.c\
-	solvency2_scr.c
+	solvency2-random.c\
+	solvency2-market.c\
+	solvency2-liability.c\
+	solvency2-outer.c\
+	solvency2-inner-uxhw.c\
+	solvency2-inner-monte-carlo.c\
+	common.c

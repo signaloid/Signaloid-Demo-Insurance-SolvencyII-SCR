@@ -21,7 +21,7 @@
  */
 
 /*
- *	solvency2_market.c
+ *	solvency2-market.c
  *
  *	Implementation of market dynamics simulation.
  *
@@ -38,7 +38,7 @@
  *	     and Practice," 2nd ed., Springer, 2006.
  */
 
-#include "solvency2_market.h"
+#include "solvency2-market.h"
 #include <math.h>
 
 /*

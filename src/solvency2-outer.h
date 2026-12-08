@@ -21,7 +21,7 @@
  */
 
 /*
- *	solvency2_scr.h
+ *	solvency2-outer.h
  *
  *	Solvency Capital Requirement (SCR) calculation.
  *
@@ -68,10 +68,10 @@
 #ifndef SOLVENCY2_SCR_H
 #define SOLVENCY2_SCR_H
 
-#include "solvency2_config.h"
-#include "solvency2_random.h"
-#include "solvency2_market.h"
-#include "solvency2_liability.h"
+#include "solvency2-config.h"
+#include "solvency2-random.h"
+#include "solvency2-market.h"
+#include "solvency2-liability.h"
 
 /*
  *	Inner-loop liability valuation: the fair value per policy of the
